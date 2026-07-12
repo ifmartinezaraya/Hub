@@ -2,10 +2,44 @@
   "check_interval_seconds": 10,
   "timeout_seconds": 3,
   "hosts": [
-    { "name": "Google DNS",        "host": "8.8.8.8",        "port": 53 },
-    { "name": "Cloudflare DNS",    "host": "1.1.1.1",        "port": 53 },
-    { "name": "Google Web",        "host": "google.com",     "port": 443 },
-    { "name": "GitHub",            "host": "github.com",     "port": 443 },
-    { "name": "Servidor local",    "host": "127.0.0.1",      "port": 8090 }
-  ]
+    {
+      "name": "Google DNS",
+      "host": "8.8.8.8",
+      "port": 53
+    },
+    {
+      "name": "Cloudflare DNS",
+      "host": "1.1.1.1",
+      "port": 53
+    },
+    {
+      "name": "Google Web",
+      "host": "google.com",
+      "port": 443
+    },
+    {
+      "name": "GitHub",
+      "host": "github.com",
+      "port": 443
+    },
+    {
+      "name": "Servidor local",
+      "host": "127.0.0.1",
+      "port": 8090
+    }
+  ],
+  "_comment_telegram": "Para activar alertas por Telegram, descomenta las siguientes lineas:",
+  "_telegram_bot_token": "TU_TOKEN_DE_BOTFATHER",
+  "_telegram_chat_id": "TU_CHAT_ID",
+  "_comment_email": "Para reportes por email:",
+  "_email": {
+    "smtp_host": "smtp.gmail.com",
+    "smtp_port": 587,
+    "username": "tu_correo@gmail.com",
+    "password": "tu_app_password",
+    "from": "tu_correo@gmail.com",
+    "to": [
+      "cliente@empresa.com"
+    ]
+  }
 }
