@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Datos generados en tiempo de ejecución
+*.log
+history.json
+*.db
+netwatch.db
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

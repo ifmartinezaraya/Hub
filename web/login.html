@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetWatch - Login</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --up:#22c55e; --down:#ef4444; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); display:flex; align-items:center; justify-content:center; min-height:100vh; padding:24px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:36px; width:100%; max-width:380px; }
+    h1 { text-align:center; margin-bottom:8px; display:flex; align-items:center; justify-content:center; gap:10px; font-size:22px; }
+    .dot { width:12px; height:12px; border-radius:50%; background:var(--accent); box-shadow:0 0 12px var(--accent); }
+    .subtitle { text-align:center; color:var(--muted); font-size:13px; margin-bottom:24px; }
+    .tabs { display:flex; gap:0; margin-bottom:20px; border-radius:8px; overflow:hidden; border:1px solid var(--border); }
+    .tab { flex:1; padding:10px; text-align:center; cursor:pointer; font-size:14px; font-weight:600; background:transparent; color:var(--muted); transition:all .2s; }
+    .tab.active { background:var(--accent); color:#0f172a; }
+    label { display:block; font-size:13px; color:var(--muted); margin-bottom:4px; margin-top:14px; }
+    input { width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:15px; outline:none; }
+    input:focus { border-color:var(--accent); }
+    button { width:100%; padding:12px; margin-top:20px; border:none; border-radius:8px; background:var(--accent); color:#0f172a; font-weight:700; font-size:15px; cursor:pointer; }
+    button:hover { opacity:.9; }
+    .msg { margin-top:14px; padding:10px; border-radius:8px; font-size:13px; text-align:center; display:none; }
+    .msg.error { display:block; background:rgba(239,68,68,.1); color:var(--down); }
+    .msg.ok { display:block; background:rgba(34,197,94,.1); color:var(--up); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1><span class="dot"></span> NetWatch</h1>
+    <p class="subtitle">Monitor de redes — ingresa para ver tu panel</p>
+
+    <div class="tabs">
+      <div class="tab active" data-tab="login">Iniciar sesion</div>
+      <div class="tab" data-tab="register">Registrarse</div>
+    </div>
+
+    <form id="form">
+      <label for="username">Usuario</label>
+      <input type="text" id="username" name="username" placeholder="tu_usuario" autocomplete="username" required />
+
+      <label for="password">Contrasena</label>
+      <input type="password" id="password" name="password" placeholder="••••••" autocomplete="current-password" required />
+
+      <button type="submit" id="btn">Entrar</button>
+    </form>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <script>
+    let mode = 'login';
+    const tabs = document.querySelectorAll('.tab');
+    const btn = document.getElementById('btn');
+    const msg = document.getElementById('msg');
+
+    tabs.forEach(t => t.addEventListener('click', () => {
+      tabs.forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      mode = t.dataset.tab;
+      btn.textContent = mode === 'login' ? 'Entrar' : 'Crear cuenta';
+      msg.className = 'msg';
+    }));
+
+    document.getElementById('form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const endpoint = mode === 'login' ? '/api/login' : '/api/register';
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({username, password}),
+        });
+        const data = await res.json();
+        if (data.ok) {
+          msg.textContent = data.message || 'Exito!';
+          msg.className = 'msg ok';
+          setTimeout(() => window.location.href = '/', 500);
+        } else {
+          msg.textContent = data.error || 'Error desconocido';
+          msg.className = 'msg error';
+        }
+      } catch (err) {
+        msg.textContent = 'Error de conexion';
+        msg.className = 'msg error';
+      }
+    });
+  </script>
+</body>
+</html>

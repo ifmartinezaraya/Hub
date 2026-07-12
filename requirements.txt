@@ -1,0 +1,3 @@
+# NetWatch no usa dependencias externas.
+# Este archivo existe para que las plataformas de hosting
+# detecten que es un proyecto Python.
