@@ -1,0 +1,11 @@
+{
+  "check_interval_seconds": 10,
+  "timeout_seconds": 3,
+  "hosts": [
+    { "name": "Google DNS",        "host": "8.8.8.8",        "port": 53 },
+    { "name": "Cloudflare DNS",    "host": "1.1.1.1",        "port": 53 },
+    { "name": "Google Web",        "host": "google.com",     "port": 443 },
+    { "name": "GitHub",            "host": "github.com",     "port": 443 },
+    { "name": "Servidor local",    "host": "127.0.0.1",      "port": 8090 }
+  ]
+}
